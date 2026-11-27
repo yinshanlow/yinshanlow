@@ -1,90 +1,262 @@
 # Hi, I'm Yin Shan Low 👋
 
-Data & AI engineering with a Power Platform delivery background, exploring where classical
-analytics, GenAI and quantitative research meet. Every project below runs locally, every claim
-is tested, and every number is honest about where it came from.
+### AI & Data Engineer · LLM applications · RAG & agents · Machine learning · Data pipelines
 
-> 🎯 **The theme that connects my work:** don't just build the demo. Show the validation, the
-> limitations, and the path to something real.
+I build AI systems that are honest about what they know: RAG assistants that cite their sources
+and refuse to guess, agents that use Claude tool-use to route questions across real backends, ML
+models benchmarked against simple baselines, and the data pipelines underneath them. My
+background in Power Platform delivery means I always ask how an AI feature actually reaches
+people in a real organisation, not just whether the demo works.
+
+`Python` `Claude API` `RAG` `Agents & tool-use` `LLM evaluation` `scikit-learn` `XGBoost`
+`PySpark` `FastAPI` `Streamlit` `TypeScript` `React Native` `Django` `Power Platform`
+
+> 🎯 **How I work:** don't just build the demo. Show the evaluation, the limitations, and the path
+> to something real.
 
 ---
 
 ## 🎓 Final-year project
 
-### 🏠 [RuMampu](https://github.com/yinshanlow/RuMampu) · [live app](https://rumampu-frontend.vercel.app/)
+### 🏠 [RuMampu](https://github.com/yinshanlow/RuMampu) · [▶ live app](https://rumampu-frontend.vercel.app/)
 
-Housing-affordability app for Malaysians with irregular income, built by a team of five for
-FIT5120 at Monash University (2026). It records real monthly income and spending, stress-tests a
-home purchase, and shows where a price sits against NAPIC sales data.
+An AI-assisted housing-affordability app for Malaysians with irregular income, built by a team of
+five for FIT5120 at Monash University (2026). It learns from a user's real monthly income and
+spending, stress-tests a home purchase, and shows where a price sits against real sales data.
+**I was frontend lead and owned the AI assistant, voice entry, saving-plan and house-price epics.**
 
-I was **frontend lead** and owned four epics: the Ask Ruma AI assistant and receipt scanning,
-voice quick entry, the saving plan with its village game, and the house-price map with an ML
-price-range model. The [fork's README](https://github.com/yinshanlow/RuMampu#readme) opens with
-my full role.
+`Expo React Native` `TypeScript` `Django` `PostgreSQL` `Groq LLM` `ML price model` `Playwright`
 
-`Expo React Native` `TypeScript` `Django` `PostgreSQL` `Groq LLM` `Playwright`
+<details>
+<summary><b>More about RuMampu and my role</b></summary>
+
+<br>
+
+- **Ask Ruma, the AI assistant:** an LLM chat (Groq) that answers questions about the user's own
+  finances. The app sends its on-screen labels with every message, so replies use the user's
+  language and the app's own terms.
+- **Receipt scanning:** photograph a receipt, the AI reads it, the user reviews before saving.
+- **Voice quick entry:** say a sentence like "spent 12 ringgit on lunch" and it becomes income,
+  expense or bill entries that the user confirms before anything is saved.
+- **"Where my price fits":** an ML price-range model served through three Django endpoints, on a
+  street map with district outlines for all 16 Malaysian states built from DOSM boundaries.
+- **Saving plan and village game:** a target spread over a chosen horizon, with a village that
+  grows as the user saves.
+- **Also:** the full UI rebuild in English, Malay and Chinese, a guided tour, and Playwright
+  acceptance tests with a screenshot for every acceptance criterion.
+
+99 of the project's 334 commits. The [repo README](https://github.com/yinshanlow/RuMampu#readme)
+opens with my full role, and every teammate's work stays credited in the history.
+
+</details>
 
 ---
 
-## 📦 Projects
+## 🤖 AI & LLM projects
 
-| Project | What it is | Stack |
-|---|---|---|
-| 🛒 [**sg-data-ai-demo**](https://github.com/yinshanlow/sg-data-ai-demo) | Customer-intelligence PoC for a fictional e-commerce retailer: synthetic data → PySpark ETL → churn-risk ML model → live Streamlit dashboard | Python, PySpark, scikit-learn, Streamlit |
-| 🤖 [**genai-power-platform-agent**](https://github.com/yinshanlow/genai-power-platform-agent) | RAG assistant that answers HR/IT policy questions from company documents, with citations, honest "I don't know" fallbacks, an eval harness, and a documented Power Automate / Copilot Studio integration path | Python, Claude API, FAISS, Power Platform |
-| 🧭 [**ops-copilot-agent**](https://github.com/yinshanlow/ops-copilot-agent) | Multi-agent orchestrator that routes live questions between the two projects above using real Claude tool-use: one front door, many backends | Python, Claude tool-use API |
-| 📈 [**quant-finance-toolkit**](https://github.com/yinshanlow/quant-finance-toolkit) | Six-part quant library: options pricing (closed-form, trees, MC, PDE), stochastic vol & jumps, fixed income, portfolio risk & VaR, AI-augmented research, and a C++ pricing kernel via pybind11 | Python, NumPy, XGBoost, SHAP, C++ |
-| 🧪 [**quant-research-lab**](https://github.com/yinshanlow/quant-research-lab) | Falsification-first strategy research: pre-registration, walk-forward validation, block bootstrap, permutation tests. **Verdict: the ML signal was not promoted**, and that honest negative result is the point · [live dashboard](https://yinshanlow-quant-research-lab.streamlit.app) | Python, XGBoost, Streamlit |
-| 🔬 [**model-validation-framework**](https://github.com/yinshanlow/model-validation-framework) | Validates quantitative models against pinned, vendored reference implementations | Python |
-| 🚆 [**sampai-rail**](https://github.com/yinshanlow/sampai-rail) | Klang Valley public-transport app for commuters: group-based carpooling, multimodal journey planner, live bus tracking, community rail status. Every number carries a provenance badge | Next.js, TypeScript, GTFS open data |
+### 🧭 [ops-copilot-agent](https://github.com/yinshanlow/ops-copilot-agent)
+
+A multi-agent "ops copilot": one front door where Claude tool-use decides, live, whether a
+question goes to the analytics tools or the HR/IT policy assistant.
+
+`Python` `Claude tool-use` `FastAPI` `Streamlit` `Power Automate`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Four typed tools, not open text-to-SQL:** churn risk per customer, country KPIs, churn
+  drivers, and policy questions. Fixed functions avoid letting an LLM write arbitrary queries.
+- **Full tool-call trace** shown with every answer, so you can see why it routed where it did.
+- **Honest fallback** when no tool fits: "outside what this copilot covers".
+- **Runs without an API key** through a rule-based router, and calls the policy assistant over
+  HTTP, the same way a production service would.
+- Orchestrates the two projects below: sg-data-ai-demo and genai-power-platform-agent.
+
+</details>
+
+### 🤖 [genai-power-platform-agent](https://github.com/yinshanlow/genai-power-platform-agent)
+
+A RAG assistant that answers HR/IT policy questions from company documents, with citations and a
+grounding gate that says "I don't know" instead of guessing.
+
+`Python` `Claude API` `RAG` `Chroma` `sentence-transformers` `FastAPI` `Power Platform`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Pipeline:** section-aware chunking, local embeddings (all-MiniLM-L6-v2), Chroma vector
+  store, top-k retrieval, then Claude with a grounded system prompt.
+- **Grounding gate** between retrieval and generation: if the match is not confident, it
+  refuses instead of hallucinating.
+- **Evaluation harness** with 20 hand-written questions:
+
+  | Metric | Result |
+  |---|---|
+  | Retrieval accuracy | 100% (18/18) |
+  | Grounding accuracy | 100% (18/18) |
+  | Correct refusals (out of scope) | 100% (2/2) |
+  | Hallucination flags | 0 |
+
+- **Enterprise path:** a FastAPI `/ask` service and a documented Power Automate / Copilot Studio
+  flow for reaching employees through Teams.
+
+</details>
 
 ---
 
-## 🗺️ How they connect
+## 📊 Data & machine learning
+
+### 🛒 [sg-data-ai-demo](https://github.com/yinshanlow/sg-data-ai-demo)
+
+A customer-intelligence proof of concept: synthetic e-commerce data, a PySpark ETL, a churn-risk
+model and a live dashboard.
+
+`Python` `PySpark` `pandas` `scikit-learn` `Streamlit`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Scenario:** a fictional retailer across Singapore, Malaysia, Indonesia and Thailand wants
+  to know which customers are about to churn and where revenue is concentrated.
+- **Two ETL paths with the same output:** a pandas quick start that runs in seconds, and a
+  PySpark job written the way a Databricks team would expect it.
+- **Churn model:** Random Forest on RFM features, **74.5% accuracy, 0.78 ROC-AUC**.
+- **Dashboard:** Streamlit, built to present live to business and technical audiences.
+
+</details>
+
+### 🧪 [quant-research-lab](https://github.com/yinshanlow/quant-research-lab) · [▶ live dashboard](https://yinshanlow-quant-research-lab.streamlit.app)
+
+Does an XGBoost signal beat a simple momentum rule? A pre-registered test whose honest answer was
+**no**.
+
+`Python` `XGBoost` `Statistics` `Streamlit`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Pre-registered:** universe, factors, hyperparameter grid and pass/fail gates were frozen in
+  git before any real price data entered the repo.
+- **30 US large-caps, 2008 to 2026**, with a locked out-of-sample window of 66 months.
+- **Result:** ML Sharpe −0.09 vs. baseline +0.03. The signal failed 3 of 4 gates, so it was not
+  promoted.
+- **Why the "no" is trustworthy:** a label-permutation test shows the pipeline isn't leaking
+  information, so this is a real negative result, not a broken backtest.
+- Block-bootstrap confidence intervals and multiple-testing correction throughout.
+
+</details>
+
+### 🔬 [model-validation-framework](https://github.com/yinshanlow/model-validation-framework)
+
+Independent validation of three models, including an ML return signal, written up as the
+reports a bank's model-risk team would produce.
+
+`Python` `Model risk` `ML validation`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Three validations:** a Value-at-Risk suite, a Black-Scholes-Merton pricer, and a machine
+  learning return signal.
+- **Verdicts:** two approved with conditions; the ML signal **not approved**.
+- **23 findings, none of them coding errors:** every one is in an assumption, a design or an
+  inference, and the reports say so plainly.
+- Models are pinned to exact commits and the framework checks that what it validated is what
+  it claims.
+
+</details>
+
+### 📈 [quant-finance-toolkit](https://github.com/yinshanlow/quant-finance-toolkit)
+
+A six-part quant library: options pricing, stochastic volatility, fixed income, portfolio risk,
+AI-augmented research, and a C++ pricing kernel.
+
+`Python` `NumPy` `XGBoost` `SHAP` `LLM/RAG` `C++` `pybind11`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **AI-augmented research:** an ML signal honestly benchmarked against a baseline, SHAP
+  interpretability, and an LLM research assistant reusing the RAG pattern.
+- **Pricing:** closed-form, binomial trees, Monte Carlo with variance reduction, PDE, exotics.
+- **Advanced models:** Heston stochastic volatility and Merton jump-diffusion.
+- **Risk:** Markowitz optimisation, VaR (three methods) with backtesting, CVaR, stress tests.
+- **Fixed income:** bond pricing, yield curve bootstrapping, Vasicek model.
+- **Performance:** a multi-threaded C++ Monte Carlo kernel, benchmarked against NumPy.
+
+</details>
+
+---
+
+## 🚆 Product prototype
+
+### 🚆 [sampai-rail](https://github.com/yinshanlow/sampai-rail)
+
+A Klang Valley public-transport app for working adults: group carpooling, a journey planner, live
+bus tracking and community rail status, with every number labelled by where it came from.
+
+`Next.js` `TypeScript` `GTFS open data` `DBSCAN` `LLM triage`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **AI features:** DBSCAN clustering of commuter reports to detect disruptions, LLM triage of
+  free-text reports in Malay, English and Manglish (with an offline fallback), and a network
+  graph that estimates which trips a disruption strands.
+- **Carpool matching:** constrained optimisation, deliberately not ML, compared against a
+  simple first-come baseline.
+- **Provenance badges** on every number: `OFFICIAL`, `COMMUNITY`, `DERIVED` or `SEEDED`.
+- **Real open data** from data.gov.my; no API keys needed to run it.
+
+</details>
+
+---
+
+<details>
+<summary><b>🗺️ How the projects connect</b></summary>
+
+<br>
 
 ```mermaid
 flowchart LR
-    subgraph "Enterprise Data & AI"
-        SG[sg-data-ai-demo<br/>analytics + churn ML] --> OPS[ops-copilot-agent<br/>orchestrator]
-        GEN[genai-power-platform-agent<br/>policy RAG] --> OPS
+    subgraph "AI & LLM"
+        GEN[genai-power-platform-agent<br/>policy RAG] --> OPS[ops-copilot-agent<br/>agent orchestrator]
+        SG[sg-data-ai-demo<br/>churn ML] --> OPS
     end
-    subgraph "Quantitative finance"
-        QFT[quant-finance-toolkit<br/>pricing · risk · AI research] <-->|cross-validated| QRL[quant-research-lab<br/>pre-registered hypothesis test]
-        QFT -.->|models validated by| MVF[model-validation-framework]
+    subgraph "ML research & validation"
+        QFT[quant-finance-toolkit] <-->|retested properly| QRL[quant-research-lab]
+        QFT -.->|validated by| MVF[model-validation-framework]
     end
-    subgraph "Product"
-        RUM[RuMampu<br/>final-year team product]
-        SAM[sampai-rail<br/>transport prototype]
+    subgraph "Products"
+        RUM[RuMampu<br/>final-year project]
+        SAM[sampai-rail]
     end
 ```
 
-- **ops-copilot-agent** routes a churn question to sg-data-ai-demo's scored data and a
-  leave-policy question to genai-power-platform-agent's RAG service, decided live by Claude
-  tool-use. Clone the three side by side to run it.
-- **quant-research-lab** tests whether an ML signal beats a momentum baseline from
-  quant-finance-toolkit, and **model-validation-framework** validates that toolkit at a pinned
-  commit.
-- **RuMampu** and **sampai-rail** are product work: real open data, real UX decisions, and
-  acceptance tests.
+</details>
 
----
+<details>
+<summary><b>📜 Earlier work</b></summary>
 
-## 🧭 Where to start
-
-- **A real team product:** [RuMampu](https://github.com/yinshanlow/RuMampu), live on Vercel, in
-  three languages, acceptance-tested epic by epic.
-- **Enterprise AI:** [genai-power-platform-agent](https://github.com/yinshanlow/genai-power-platform-agent),
-  covering RAG design, evaluation, and the path from prototype to a Teams/Copilot rollout.
-- **Quant:** [quant-finance-toolkit](https://github.com/yinshanlow/quant-finance-toolkit), six
-  modules that each state their assumptions and show where they break.
-- **Research rigor:** the [quant-research-lab dashboard](https://yinshanlow-quant-research-lab.streamlit.app),
-  a pre-registered experiment whose honest answer was *no*.
-
----
-
-## 📜 Earlier work
+<br>
 
 - [options-pricing-toolkit](https://github.com/yinshanlow/options-pricing-toolkit): Black-Scholes,
   Greeks, Monte Carlo validation and a real SPY volatility smile. Grew into quant-finance-toolkit.
 - [quant-momentum-backtester](https://github.com/yinshanlow/quant-momentum-backtester): a
   from-scratch backtester focused on honest walk-forward evaluation. Grew into quant-research-lab.
+
+</details>
