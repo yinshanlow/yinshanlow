@@ -27,6 +27,12 @@ spending, stress-tests a home purchase, and shows where a price sits against rea
 
 `Expo React Native` `TypeScript` `Django` `PostgreSQL` `Groq LLM` `ML price model` `Playwright`
 
+<p>
+<img src="https://raw.githubusercontent.com/yinshanlow/RuMampu/main/docs/showcase/stress-test-result.png" width="200" alt="Stress test result">
+<img src="https://raw.githubusercontent.com/yinshanlow/RuMampu/main/docs/showcase/ask-ruma.png" width="200" alt="Ask Ruma AI assistant">
+<img src="https://raw.githubusercontent.com/yinshanlow/RuMampu/main/docs/showcase/where-my-price-fits.png" width="200" alt="Where my price fits">
+</p>
+
 <details>
 <summary><b>More about RuMampu and my role</b></summary>
 
