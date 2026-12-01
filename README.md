@@ -60,6 +60,28 @@ opens with my full role, and every teammate's work stays credited in the history
 
 ## 🤖 AI & LLM projects
 
+### 🧪 [text2sql-post-training](https://github.com/yinshanlow/text2sql-post-training) · *in progress*
+
+LLM post-training on a 1.5B open model for text-to-SQL: LoRA supervised fine-tuning, then DPO on
+the model's own right and wrong queries, scored by running every query on real databases.
+
+`Python` `Hugging Face TRL` `PEFT / LoRA` `DPO` `MLX` `SQLite`
+
+<details>
+<summary><b>More details</b></summary>
+
+<br>
+
+- **Starting point:** the base model gets **56.9%** of Spider dev questions right.
+- **Where it fails:** most queries that crash reference a column that does not exist, and
+  most of those are table-alias mix-ups, a pattern error fine-tuning should fix.
+- **Evaluation fixed in advance:** every decision is made on dev, and the test set is opened
+  once at the end, with paired bootstrap confidence intervals between models.
+- **Scorer you can trust:** read-only, time-limited execution; gold queries score 100% against
+  themselves; Spider's official difficulty labels reproduced exactly; 21 tests.
+
+</details>
+
 ### 🧭 [ops-copilot-agent](https://github.com/yinshanlow/ops-copilot-agent)
 
 A multi-agent "ops copilot": one front door where Claude tool-use decides, live, whether a
